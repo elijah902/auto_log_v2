@@ -1,19 +1,17 @@
 # auto-log
 
-Automatically log daily Garmin stats (resting heart rate, running distance, and running time) to a Google Sheet.
-
-## What it does
-
-1. Logs in to Garmin Connect, reusing saved tokens when available.
-2. Fetches today's resting heart rate, total running distance, and moving time.
-3. Writes those values into today's row of a Google Sheets spreadsheet.
+`auto-log` writes daily Garmin running stats into a Google Sheet. It is currently a single-user Python CLI
 
 ## Requirements
 
 - Python 3.13+
 - [uv](https://docs.astral.sh/uv/)
-- A Garmin Connect account
-- A Google Cloud project with the Google Sheets API enabled
+- Garmin Connect account
+- Google account
+- Google Cloud project with:
+  - Google Sheets API enabled
+  - OAuth client credentials
+  - your Google account added as a test user, if the OAuth app is unpublished
 
 ## Setup
 
@@ -23,33 +21,65 @@ Automatically log daily Garmin stats (resting heart rate, running distance, and 
    uv sync
    ```
 
-2. Add your Google OAuth client secret as `credentials.json` in the project root. The OAuth flow requests the `https://www.googleapis.com/auth/spreadsheets` scope.
+2. Add your Google OAuth client secret to the project root as `credentials.json`.
 
-3. Set your Garmin credentials (optional — you'll be prompted if unset):
+3. Set Garmin credentials, or enter them when prompted:
 
    ```sh
    export GARMIN_EMAIL="you@example.com"
    export GARMIN_PASSWORD="your-password"
    ```
 
-   Garmin tokens are stored in `~/.garminconnect` by default. Override this with the `GARMINTOKENS` environment variable.
+   Garmin tokens are stored in `~/.garminconnect` by default. Override that location with:
 
-4. Run the script once and complete the Google OAuth flow in your browser. A `token.json` file is created and reused on later runs.
+   ```sh
+   export GARMINTOKENS="/path/to/garmin_tokens"
+   ```
+
+4. Set the target spreadsheet ID in `write_cells.py`:
+
+   ```python
+   SPREADSHEET_ID = "your-spreadsheet-id"
+   ```
+
+5. Run once and complete the Google OAuth flow in your browser:
+
+   ```sh
+   uv run write_cells.py
+   ```
+
+   This creates `token.json`, which is reused on later runs.
 
 ## Usage
+
+Run:
 
 ```sh
 uv run write_cells.py
 ```
 
-This writes today's stats to the `2026-2027` sheet:
+On success, expect three lines like:
 
-- column `K` — running distance (miles)
-- column `L` — running time
-- column `P` — resting heart rate
+```text
+1 cells updated.
+1 cells updated.
+1 cells updated.
+```
 
-## Notes
+Then check columns `K`, `L`, and `P` in today's row.
 
-- `credentials.json` and `token.json` contain secrets and are git-ignored.
-- The spreadsheet ID is currently hard-coded in `write_cells.py`.
-- `main.py` (FastAPI) and `flow.py` are early experiments. The working entry point is `write_cells.py`.
+
+## Secrets
+
+These files and directories contain authentication secrets:
+
+- `credentials.json`
+- `token.json`
+- `~/.garminconnect`
+
+
+## Support
+
+Open a GitHub issue for bugs or setup problems.
+
+

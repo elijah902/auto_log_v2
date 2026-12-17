@@ -20,7 +20,8 @@ today = date.today().isoformat()
 
 logging.getLogger("garminconnect").setLevel(logging.CRITICAL)
 
-def _status_code_from_error(exc: Exception) -> int | None: 
+
+def _status_code_from_error(exc: Exception) -> int | None:
     response = getattr(exc, "response", None)
     if response is not None:
         status = getattr(response, "status_code", None)
@@ -66,14 +67,14 @@ def safe_api_call(api_method, *args, **kwargs):
             return False, None, "Server error (500) — Garmin servers are having issues"
         return False, None, f"Connection error: {e}"
     except Exception as e:
-        return False, None, f"Unexpected error: {e}"	
+        return False, None, f"Unexpected error: {e}"
 
 
 def init_api() -> Garmin | None:
-    """Initialize Garmin API 
+    """Initialize Garmin API
 
     Tokens are stored in ``~/.garminconnect/garmin_tokens.json``
-    and resued on the next run. DI Oauth tokens incldue a 
+    and resued on the next run. DI Oauth tokens incldue a
     refresh token so the session auto-renews
     """
     tokenstore = os.getenv("GARMINTOKENS", "~/.garminconnect")
@@ -89,7 +90,7 @@ def init_api() -> Garmin | None:
     except GarminConnectTooManyRequestsError as err:
         print(f"Rate limit: {err}")
         sys.exit(1)
-    
+
     except (GarminConnectAuthenticationError, GarminConnectConnectionError):
         print("No valid tokens found — please log in.")
 
@@ -143,34 +144,39 @@ def init_api() -> Garmin | None:
 #     elif err:
 #         print(f"Could not fetch heart rate: {err}")
 
+
 def fetch_hr(api):
     if not api:
         return
-    
+
     success, hr, err = safe_api_call(api.get_heart_rates, today)
     if success and hr:
-        return hr.get('restingHeartRate', 3)
+        return hr.get("restingHeartRate", 3)
     elif err:
         print(f"Could not fetch heart rate: {err}")
+
 
 def fetch_mileage(api: Garmin) -> float:
     runs = init_api().get_activities_by_date(today, today, activitytype="running")
     total_meters = sum(run["distance"] for run in runs)
-    total_miles = round((total_meters/1609.344), 2)
+    total_miles = round((total_meters / 1609.344), 2)
     return total_miles
+
 
 def fetch_running_time(api: Garmin) -> float:
     runs = api.get_activities_by_date(today, today, activitytype="running")
     move_time = sum(run["movingDuration"] for run in runs)
-    result = time.strftime('%H:%M:%S', time.gmtime(move_time))
+    result = time.strftime("%H:%M:%S", time.gmtime(move_time))
     return result
-    
-    
+
+
 def main():
     api = init_api()
     # print(fetch_hr(api))
     # print(fetch_mileage(api))
     # print(fetch_running_time(api))
+
+
 if __name__ == "__main__":
     with contextlib.suppress(KeyboardInterrupt):
         main()
