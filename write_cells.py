@@ -14,7 +14,7 @@ Why doesn't fetch_mileage require api?
  
 """
 # If modifying these scopes, delete the file token.json.
-SCOPES = ["https://www.googleapis.com/auth/spreadsheets.file"]
+SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 SPREADSHEET_ID = "1Bc-QPUUAFrdpFK19iSIm1P5DsE7_hy2RpiYpQFDM3Ao"
 
 
