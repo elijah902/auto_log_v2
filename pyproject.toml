@@ -16,6 +16,7 @@ dependencies = [
     "google-auth-httplib2>=0.4.2",
     "google-auth-oauthlib>=1.4.1",
     "google-oauth>=1.0.1",
+    "gunicorn>=27.0.1",
     "requests>=2.34.2",
 ]
 
