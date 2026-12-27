@@ -1,5 +1,7 @@
+cur.txt
 credentials.json
 token.json
+users.db
 __pycache__/
 .venv/
-TODO.md
+.env
