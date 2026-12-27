@@ -1,8 +1,12 @@
 # server.py: handles JavaScript user data and sends to sql database
 
+import json, os
 from flask import Flask, request, jsonify, send_from_directory
 from pathlib import Path
+from dotenv import load_dotenv
 from db import insert_spreadsheet_id
+
+load_dotenv()
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
@@ -17,6 +21,11 @@ def get_name():
     name = request.form.get("name")
     insert_spreadsheet_id(name)
     return name
+
+@app.route('/config/js')
+def config():
+    values = {k: os.getenv(k, "") for k in ("CLIENT_ID", "APP_ID", "API_KEY")}
+    return Response(f"window.CONFIG = {json.dumps(values)};", mimetype="application/javascript")
 
 if __name__ == '__main__':
     app.run()

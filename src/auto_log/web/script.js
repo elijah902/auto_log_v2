@@ -1,6 +1,7 @@
 // Sends form submission data to server.py
 
 const form = document.querySelector("#user_in");
+const config = await (await fetch('config.json')).json();
 
 async function sendData() {
 
