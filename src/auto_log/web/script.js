@@ -1,11 +1,10 @@
-// Auto-log frontend script
+// Handle google picker logic
 
 const SCOPES = 'https://www.googleapis.com/auth/drive.file';
 
-// Read config injected by Flask from /config.js
-const CLIENT_ID = window.CONFIG ? window.CONFIG.CLIENT_ID : '';
-const APP_ID = window.CONFIG ? window.CONFIG.APP_ID : '';
-const API_KEY = window.CONFIG ? window.CONFIG.API_KEY : '';
+const CLIENT_ID = window.CONFIG ? window.CONFIG.CLIENT_ID;
+const APP_ID = window.CONFIG ? window.CONFIG.APP_ID;
+const API_KEY = window.CONFIG ? window.CONFIG.API_KEY;
 
 let tokenClient;
 let accessToken = null;
@@ -138,3 +137,4 @@ if (form) {
         }
     });
 }
+//  fetch('/submit', {method:'POST', body: new URLSearchParams({spreadsheet_id: fileId, name: ...})}?
