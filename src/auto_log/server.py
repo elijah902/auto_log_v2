@@ -4,7 +4,7 @@ import json, os
 from flask import Flask, request, jsonify, send_from_directory
 from pathlib import Path
 from dotenv import load_dotenv
-from db import insert_spreadsheet_id
+from auto_log.db import insert_spreadsheet_id
 
 load_dotenv()
 
@@ -22,7 +22,7 @@ def get_name():
     insert_spreadsheet_id(name)
     return name
 
-@app.route('/config/js')
+@app.route('/config.js')
 def config():
     values = {k: os.getenv(k, "") for k in ("CLIENT_ID", "APP_ID", "API_KEY")}
     return Response(f"window.CONFIG = {json.dumps(values)};", mimetype="application/javascript")

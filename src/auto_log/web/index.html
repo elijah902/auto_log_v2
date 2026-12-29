@@ -5,112 +5,26 @@
     <title>Auto-log</title>
 </head>
 
-
 <body style="background-color:#1d241d;">
     <form id="user_in" action="/submit" method="post">
-	<div class="user_in">
-	    <label for="name">Enter your name:test </label>
-	    <input type="text" name="name" id="name" required>
-	</div>
-   <button class="user_in" type="submit">Start auto-logging</button>
+        <div class="user_in">
+            <label for="name">Enter your name: </label>
+            <input type="text" name="name" id="name" required>
+        </div>
+        <button class="user_in" type="submit">Start auto-logging</button>
     </form>    
+    
     <button id="authorize_button" onclick="handleAuthClick()">Authorize</button>
     <button id="signout_button" onclick="handleSignoutClick()">Sign Out</button>
 
     <pre id="content" style="white-space: pre-wrap;"></pre>
+
     <script src="/config.js"></script>
-<script type="text/javascript">
 
-const SCOPES = 'https://www.googleapis.com/auth/drive.file'
-const CLIENT_ID = process.env.CLIENT_ID
+    <script src="script.js"></script>
 
-const APP_ID = process.env.APP_ID
-
-let tokenClint;
-let accessToken = null;
-let pickerInited = false;
-let gisInited = false;
-
-document.getElementById('authorize_button').style.visibility = 'hidden';
-document.getElementById('signout_button').style.visibility = 'hidden';
-
-function gapiLoaded() {
-	gapi.load('client:picker', initializePicker);
-}
-
-async function initializePicker() {
-	await gapi.client.load('https://www.googleapis.com/discovery/v1/apis/drive/v3/rest');
-	pickerInited = true;
-	maybeEnableButtons();
-}
-
-function gisLoaded() {
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: CLIENT_ID,
-      scope: SCOPES,
-      callback: '', // defined later
-    });
-    gisInited = true;
-    maybeEnableButtons();
-  }
-
-// Enable user interaction after libraries are loaded
-function maybeEnableButtons() {
-	if (pickerInited && gisInited) {
-		documnent.getElementById('authorize_button').style.visiblity = 'visible';
-	}
-}
-
-function handleAuthClick() {
-	token.Client.callback = async (response) => {
-		if (response.error !== undefined) {
-		    throw (response);
-		}
-	accessToken = response.access_token;
-		document.getElementById('signout_button).style.visibility = 'visible';
-		document.getElementById('authorize_button').innerText = 'Refresh';
-		await createPicker();
-	};
-
-	if (accessToken === null) {
-	// prompt user to select google account
-	tokenClient.requestAccessToken({rompt: 'consent'});
-	} else {
-	// skip display of account chooser
-	tokenClient.requestAccessToken({promt: ''});
-	}
-}
-
-// Sign out the user upon button click
-function handleSignoutClick() {
-	if (accessToken) {
-	google.accounts.oauth2.revoke(accessToken);
-	accessToken = null;
-	document.getElementById('content').innterText = '';
-	document.getElementById('authorize_button').innerText = 'Authorize';    
-	document.getElementById('signout_button').style.visiblity = 'hidden';
-	}
-}
-
-// Create and render goole picker object
-function createPicker() {
-  const view = new.google.picker.View(google.picker.ViewId.DOCS);
-  const picker = new google.picker.PickerBuilder()
-	.setDeveloperKeY(process.env.API_KEY)
-	.setAppId(process.env.APP_ID)
-	.setOauthToken(accessToken)
-	.addView(view)
-	.addView(new google.picker.DocsUploadView())
-	.setCallback(pickerCallback)
-	.build();
-  picker.setVisible(true);
-}
-
-//async function pickerCallback(data)
-</script>
-<script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
-<script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
-<script src="script.js"> </script>
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
 </body>
 
 </html>
