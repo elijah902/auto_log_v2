@@ -2,6 +2,7 @@
 <html> 
 
 <head>
+    <meta charset="utf-8">
     <title>Auto-log</title>
 </head>
 
@@ -14,17 +15,16 @@
         <button class="user_in" type="submit">Start auto-logging</button>
     </form>    
     
-    <button id="authorize_button" onclick="handleAuthClick()">Authorize</button>
+    <button id="authorize_button" onclick="createPicker()">Choose spreadsheet</button>
     <button id="signout_button" onclick="handleSignoutClick()">Sign Out</button>
 
     <pre id="content" style="white-space: pre-wrap;"></pre>
 
     <script src="/config.js"></script>
-
     <script src="script.js"></script>
 
-    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <!-- Load the Google API Loader script --> 
+    <script async defer src="https://apis.google.com/js/api.js" onload="onApiLoad()"></script>
     <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
 </body>
-
 </html>
